@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""About Me full-stack site. Start with: python index.me"""
+import json
+import sqlite3
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+DATABASE = Path(__file__).with_name("about_me.sqlite3")
+
+PAGE = r'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About Me</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f2;color:#1c2a22;font:16px/1.5 system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:0 24px}header{height:74px;border-bottom:1px solid #e1e8df;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:800;font-size:20px}.logo b{color:#77a855}nav a{margin-left:22px;color:#68756b;text-decoration:none}.hero{padding:75px 0 58px;display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center}.kicker{color:#63854e;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,78px);line-height:1;letter-spacing:-5px;margin:17px 0}.hero h1 span{color:#77a855}.hero p{font-size:18px;color:#6b786e;max-width:560px}.portrait{height:280px;border-radius:26px;background:linear-gradient(140deg,#d9e8ca,#eff0df,#c9ddbd);display:grid;place-items:center}.avatar{width:135px;height:135px;border-radius:50%;background:#fbfff5;display:grid;place-items:center;font-size:52px;font-weight:800;color:#66844f;box-shadow:0 15px 40px #48623b25}.btn{border:0;border-radius:24px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:#1c2a22;color:white}.light{background:white;color:#24342b;border:1px solid #e1e8df;margin-left:8px}.section{padding:25px 0 60px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}h2{font-size:32px;letter-spacing:-1.5px;margin:8px 0}.muted{color:#748078}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid #e5eae3;border-radius:17px;padding:21px;min-height:160px}.card h3{margin:15px 0 6px}.card p{color:#748078;font-size:14px}.tag{font-size:11px;background:#eff5e9;color:#608047;padding:5px 9px;border-radius:20px}.empty{grid-column:1/-1;text-align:center;padding:30px;background:white;border-radius:16px;color:#748078}.about{background:#eaf1e5;border-radius:20px;padding:25px;margin-bottom:38px}.about p{margin:5px 0;color:#66736a}footer{padding:23px 0;border-top:1px solid #e1e8df;color:#78837a;font-size:13px}.modal{display:none;position:fixed;inset:0;background:#15241d88;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.box{background:white;border-radius:18px;padding:25px;width:min(440px,100%)}.box h2{margin-top:0}.box label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}.box input,.box textarea{width:100%;padding:11px;border:1px solid #dfe6dc;border-radius:9px;font:inherit}.box textarea{min-height:85px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.delete{float:right;border:0;background:none;color:#89968c;cursor:pointer;font-size:18px}@media(max-width:680px){.hero{grid-template-columns:1fr;padding:48px 0 35px}.portrait{height:220px}.grid{grid-template-columns:1fr}.sectionhead{align-items:flex-start;gap:12px;flex-direction:column}.wrap{padding:0 18px}}
+</style></head><body><div class="wrap">
+<header><div class="logo"><b>✳</b> about.me</div><nav><a href="#projects">Projects</a><a href="#about">About</a></nav></header>
+<main><section class="hero"><div><div class="kicker">A small corner of the internet</div><h1>Hi, I'm <span id="name">Your Name</span>.</h1><p id="bio">A curious creator who enjoys turning thoughtful ideas into useful, beautiful things. Welcome to my page.</p><button class="btn" id="edit">Edit profile</button><a class="btn light" href="#projects" style="display:inline-block;text-decoration:none">See my projects ↓</a></div><div class="portrait"><div class="avatar" id="avatar">YN</div></div></section>
+<section class="section" id="projects"><div class="sectionhead"><div><div class="kicker">Things I've made</div><h2>Selected projects</h2><div class="muted">A few ideas, experiments, and works in progress.</div></div><button class="btn" id="add">＋ Add project</button></div><div class="grid" id="list"><div class="empty">Loading projects…</div></div></section>
+<section class="about" id="about"><strong>About this site</strong><p>A full-stack personal website: this page is the frontend, Python handles the API, and SQLite saves your content locally.</p></section></main><footer>Made with care · Running locally on your computer</footer></div>
+<div class="modal" id="projectModal"><form class="box" id="projectForm"><h2>Add a project</h2><label>Project name</label><input name="title" required maxlength="80"><label>Description</label><textarea name="description" required maxlength="300"></textarea><label>Category</label><input name="tag" maxlength="30" placeholder="Design, code, writing…"><div class="actions"><button class="btn light close" type="button">Cancel</button><button class="btn">Save project</button></div></form></div>
+<div class="modal" id="profileModal"><form class="box" id="profileForm"><h2>Edit profile</h2><label>Your name</label><input name="name" required maxlength="60"><label>About you</label><textarea name="bio" maxlength="350"></textarea><div class="actions"><button class="btn light close" type="button">Cancel</button><button class="btn">Save profile</button></div></form></div>
+<script>
+const $=s=>document.querySelector(s);let profile={};
+async function api(path,options={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d}
+function renderProfile(p){profile=p;$('#name').textContent=p.name;$('#bio').textContent=p.bio;$('#avatar').textContent=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'YN'}
+function renderProjects(items){const list=$('#list');list.replaceChildren();if(!items.length){const e=document.createElement('div');e.className='empty';e.textContent='No projects yet. Add one to get started!';list.append(e);return}for(const p of items){const card=document.createElement('article');card.className='card';const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete project';del.onclick=async()=>{if(confirm('Delete this project?')){await api('/api/projects/'+p.id,{method:'DELETE'});load()}};const tag=document.createElement('span');tag.className='tag';tag.textContent=p.tag||'Project';const title=document.createElement('h3');title.textContent=p.title;const desc=document.createElement('p');desc.textContent=p.description;card.append(del,tag,title,desc);list.append(card)}}
+async function load(){const d=await api('/api/data');renderProfile(d.profile);renderProjects(d.projects)}
+function modal(id,open){$(id).classList.toggle('open',open)}$('#add').onclick=()=>modal('#projectModal',true);$('#edit').onclick=()=>{const f=$('#profileForm');f.name.value=profile.name;f.bio.value=profile.bio;modal('#profileModal',true)};document.querySelectorAll('.close').forEach(b=>b.onclick=()=>modal('#'+b.closest('.modal').id,false));document.querySelectorAll('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)modal('#'+m.id,false)});
+$('#projectForm').onsubmit=async e=>{e.preventDefault();const f=e.target;try{await api('/api/projects',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))});f.reset();modal('#projectModal',false);await load()}catch(x){alert(x.message)}};$('#profileForm').onsubmit=async e=>{e.preventDefault();const f=e.target;try{const p=await api('/api/profile',{method:'PUT',body:JSON.stringify(Object.fromEntries(new FormData(f)))});renderProfile(p);modal('#profileModal',false)}catch(x){alert(x.message)}};load().catch(()=>$('#list').innerHTML='<div class="empty">Could not reach the backend.</div>');
+</script></body></html>'''
+
+
+def connect():
+	db = sqlite3.connect(DATABASE)
+	db.row_factory = sqlite3.Row
+	return db
+
+
+def initialize():
+	with connect() as db:
+		db.execute('CREATE TABLE IF NOT EXISTS profile (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL, bio TEXT NOT NULL)')
+		db.execute('CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT NOT NULL, tag TEXT NOT NULL)')
+		db.execute("INSERT OR IGNORE INTO profile VALUES (1,'Your Name','A curious creator who enjoys turning thoughtful ideas into useful, beautiful things. Welcome to my page.')")
+
+
+class Handler(BaseHTTPRequestHandler):
+	def respond(self, data, status=200, content_type='application/json; charset=utf-8'):
+		body = data if isinstance(data, bytes) else json.dumps(data).encode()
+		self.send_response(status)
+		self.send_header('Content-Type', content_type)
+		self.send_header('Content-Length', str(len(body)))
+		self.end_headers()
+		self.wfile.write(body)
+
+	def read_data(self):
+		length = min(int(self.headers.get('Content-Length', '0')), 10000)
+		return json.loads(self.rfile.read(length) or b'{}')
+
+	def do_GET(self):
+		path = urlparse(self.path).path
+		if path == '/':
+			return self.respond(PAGE.encode(), content_type='text/html; charset=utf-8')
+		if path == '/api/data':
+			with connect() as db:
+				profile = dict(db.execute('SELECT name,bio FROM profile WHERE id=1').fetchone())
+				projects = [dict(row) for row in db.execute('SELECT id,title,description,tag FROM projects ORDER BY id DESC')]
+			return self.respond({'profile': profile, 'projects': projects})
+		self.respond({'error': 'Not found'}, 404)
+
+	def do_POST(self):
+		if urlparse(self.path).path != '/api/projects':
+			return self.respond({'error': 'Not found'}, 404)
+		try:
+			data = self.read_data()
+			title, desc, tag = (str(data.get(k, '')).strip() for k in ('title', 'description', 'tag'))
+			if not title or not desc or len(title) > 80 or len(desc) > 300 or len(tag) > 30:
+				return self.respond({'error': 'Enter a valid title, description, and category.'}, 400)
+			with connect() as db:
+				cur = db.execute('INSERT INTO projects(title,description,tag) VALUES(?,?,?)', (title, desc, tag or 'Project'))
+			self.respond({'id': cur.lastrowid, 'title': title, 'description': desc, 'tag': tag or 'Project'}, 201)
+		except (ValueError, json.JSONDecodeError):
+			self.respond({'error': 'Invalid JSON'}, 400)
+
+	def do_PUT(self):
+		if urlparse(self.path).path != '/api/profile':
+			return self.respond({'error': 'Not found'}, 404)
+		try:
+			data = self.read_data()
+			name, bio = str(data.get('name', '')).strip(), str(data.get('bio', '')).strip()
+			if not name or len(name) > 60 or len(bio) > 350:
+				return self.respond({'error': 'Enter a valid name and bio.'}, 400)
+			with connect() as db:
+				db.execute('UPDATE profile SET name=?,bio=? WHERE id=1', (name, bio))
+			self.respond({'name': name, 'bio': bio})
+		except (ValueError, json.JSONDecodeError):
+			self.respond({'error': 'Invalid JSON'}, 400)
+
+	def do_DELETE(self):
+		parts = urlparse(self.path).path.strip('/').split('/')
+		if len(parts) != 3 or parts[:2] != ['api', 'projects'] or not parts[2].isdigit():
+			return self.respond({'error': 'Not found'}, 404)
+		with connect() as db:
+			cur = db.execute('DELETE FROM projects WHERE id=?', (int(parts[2]),))
+		self.respond({'deleted': bool(cur.rowcount)}, 200 if cur.rowcount else 404)
+
+
+if __name__ == '__main__':
+	initialize()
+	server = ThreadingHTTPServer(('127.0.0.1', 8000), Handler)
+	print('Website running at http://127.0.0.1:8000 (Ctrl+C to stop)')
+	try:
+		server.serve_forever()
+	except KeyboardInterrupt:
+		server.server_close()
