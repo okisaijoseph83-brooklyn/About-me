@@ -1,199 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Okisai Market & Style</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            color: #333;
-        }
-        header {
-            background: #2c3e50;
-            color: white;
-            padding: 20px 30px;
-        }
-        .logo {
-            font-size: 1.7rem;
-            font-weight: 700;
-        }
-        nav {
-            margin-top: 10px;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 20px;
-            font-weight: 500;
-        }
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            padding: 60px 30px;
-            background: linear-gradient(135deg, #ff8c00, #f39c12);
-            color: white;
-        }
-        .hero h1 {
-            margin: 0 0 20px;
-            font-size: 2.8rem;
-        }
-        .hero p {
-            max-width: 520px;
-            line-height: 1.6;
-        }
-        .hero button {
-            padding: 14px 24px;
-            border: none;
-            background: #2c3e50;
-            color: white;
-            font-size: 1rem;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-        main {
-            padding: 40px 30px;
-        }
-        .section-title {
-            margin-bottom: 20px;
-            font-size: 1.8rem;
-            border-left: 5px solid #ff8c00;
-            padding-left: 12px;
-        }
-        .grid {
-            display: grid;
-            gap: 20px;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        }
-        .card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 10px 22px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-        .card img {
-            width: 100%;
-            display: block;
-        }
-        .card-content {
-            padding: 18px;
-        }
-        .card-content h3 {
-            margin: 0 0 10px;
-        }
-        .card-content p {
-            margin: 0 0 14px;
-            line-height: 1.5;
-        }
-        .card-content span {
-            font-weight: 700;
-            color: #1309d3;
-        }
-        footer {
-            background: #2c3e50;
-            color: white;
-            padding: 24px 30px;
-            text-align: center;
-        }
-        @media (max-width: 640px) {
-            .hero {
-                padding: 40px 20px;
-                text-align: center;
-            }
-            nav {
-                margin-top: 15px;
-            }
-            nav a {
-                display: inline-block;
-                margin: 8px 12px 0;
-            }
-        }
-    </style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Calculator</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			min-height: 100vh;
+			margin: 0;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			background: linear-gradient(145deg, #dce8f7, #f3e8f5);
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			color: #202638;
+		}
+		.calculator {
+			width: min(100%, 360px);
+			padding: 22px;
+			border: 1px solid rgba(255,255,255,.75);
+			border-radius: 24px;
+			background: rgba(255,255,255,.78);
+			box-shadow: 0 22px 60px rgba(49, 57, 91, .18);
+			backdrop-filter: blur(12px);
+		}
+		h1 { margin: 0 0 16px; font-size: 1.1rem; font-weight: 650; }
+		.display {
+			min-height: 94px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			align-items: flex-end;
+			gap: 7px;
+			overflow: hidden;
+			padding: 14px 12px 18px;
+			margin-bottom: 16px;
+			border-radius: 15px;
+			background: #f1f3f8;
+		}
+		#previous { min-height: 1.2em; color: #82889a; font-size: .9rem; }
+		#current { width: 100%; overflow: hidden; text-align: right; white-space: nowrap; font-size: 2.3rem; font-weight: 600; }
+		.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+		button {
+			min-height: 58px;
+			border: 0;
+			border-radius: 14px;
+			background: #fff;
+			color: #293149;
+			font: inherit;
+			font-size: 1.15rem;
+			font-weight: 550;
+			cursor: pointer;
+			transition: transform .12s, background .12s, box-shadow .12s;
+			box-shadow: 0 3px 8px rgba(40, 48, 75, .07);
+		}
+		button:hover { transform: translateY(-2px); background: #f8f9fc; }
+		button:active { transform: translateY(0); }
+		button:focus-visible { outline: 3px solid #8a83ed; outline-offset: 2px; }
+		.utility { background: #e8eaf3; }
+		.operator { background: #e9e7ff; color: #5e56c9; }
+		.equals { grid-row: span 2; background: #7168df; color: white; }
+		.equals:hover { background: #6259d0; }
+		.zero { grid-column: span 2; }
+	</style>
 </head>
 <body>
-    <header>
-        <div class="logo">Okisai Market & Style</div>
-        <nav>
-            <a href="#groceries">Groceries</a>
-            <a href="#clothes">Clothes</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-    <section class="hero">
-        <div>
-            <h1>Your neighborhood shop for groceries and fashion</h1>
-            <p>Find fresh groceries, pantry essentials, and modern clothing all in one place. Shop online or visit our store for daily deals and quality products.</p>
-            <button onclick="location.href='#groceries'">Browse Products</button>
-        </div>
-        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80" alt="Groceries and clothing" style="max-width: 520px; border-radius: 18px; box-shadow: 0 14px 30px rgba(0,0,0,0.2);" />
-    </section>
-    <main>
-        <section id="groceries">
-            <h2 class="section-title">Groceries</h2>
-            <div class="grid">
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1516684669134-de6f3ac4a518?auto=format&fit=crop&w=800&q=80" alt="Fresh produce">
-                    <div class="card-content">
-                        <h3>Fresh Produce</h3>
-                        <p>Seasonal fruits and vegetables sourced locally, ready for your weekly meals.</p>
-                        <span>From ksh 200</span>
-                    </div>
-                </article>
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=800&q=80" alt="Pantry staples">
-                    <div class="card-content">
-                        <h3>Pantry Essentials</h3>
-                        <p>Rice, pasta, spices, and everyday household staples to keep your kitchen stocked.</p>
-                        <span>Save up to 20%</span>
-                    </div>
-                </article>
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1506807803488-8eafc15370d5?auto=format&fit=crop&w=800&q=80" alt="Beverages">
-                    <div class="card-content">
-                        <h3>Drinks & Snacks</h3>
-                        <p>Soft drinks, juices, healthy snacks, and treats for every occasion.</p>
-                        <span>Special offers</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-        <section id="clothes" style="margin-top: 60px;">
-            <h2 class="section-title">Clothes</h2>
-            <div class="grid">
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=800&q=80" alt="Casual wear">
-                    <div class="card-content">
-                        <h3>Everyday Apparel</h3>
-                        <p>Comfortable tees, jeans, and casual wear designed for daily style.</p>
-                        <span>New arrivals</span>
-                    </div>
-                </article>
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1520975928864-d0f86797f278?auto=format&fit=crop&w=800&q=80" alt="Outerwear">
-                    <div class="card-content">
-                        <h3>Outerwear</h3>
-                        <p>Jackets, hoodies, and coats for cool weather and layering.</p>
-                        <span>Stylish & warm</span>
-                    </div>
-                </article>
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1520975915900-3f6b3aaf03a2?auto=format&fit=crop&w=800&q=80" alt="Accessories">
-                    <div class="card-content">
-                        <h3>Accessories</h3>
-                        <p>Hats, bags, and essentials to finish every look.</p>
-                        <span>Shop now</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
-    <footer id="contact">
-        <p>Visit us today or order online. Call us at (+254) 41822182</p>
-        <p>&copy; 2026 Okisai Market & Style Retail Shop</p>
-    </footer>
+	<main class="calculator" aria-label="Calculator">
+		<h1>Calculator</h1>
+		<section class="display" aria-live="polite" aria-atomic="true">
+			<div id="previous"></div>
+			<div id="current">0</div>
+		</section>
+		<section class="keys" aria-label="Calculator keys">
+			<button class="utility" data-action="clear">AC</button>
+			<button class="utility" data-action="delete" aria-label="Delete last digit">⌫</button>
+			<button class="operator" data-operation="%">%</button>
+			<button class="operator" data-operation="÷">÷</button>
+			<button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+			<button class="operator" data-operation="×">×</button>
+			<button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+			<button class="operator" data-operation="−">−</button>
+			<button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+			<button class="operator" data-operation="+">+</button>
+			<button class="utility" data-action="sign">±</button><button class="zero" data-digit="0">0</button>
+			<button data-action="decimal">.</button><button class="equals" data-action="equals">=</button>
+		</section>
+	</main>
+	<script>
+		const currentDisplay = document.getElementById('current');
+		const previousDisplay = document.getElementById('previous');
+		let current = '0';
+		let previous = null;
+		let operation = null;
+		let replaceCurrent = false;
+
+		function render() {
+			currentDisplay.textContent = current;
+			previousDisplay.textContent = previous === null ? '' : `${previous} ${operation || ''}`;
+		}
+		function enterDigit(digit) {
+			if (current === 'Error' || replaceCurrent) { current = digit; replaceCurrent = false; }
+			else if (current === '0') current = digit;
+			else if (current.length < 14) current += digit;
+			render();
+		}
+		function tidy(number) {
+			if (!Number.isFinite(number)) return 'Error';
+			return String(Number(number.toPrecision(12)));
+		}
+		function calculate(a, op, b) {
+			switch (op) {
+				case '+': return a + b;
+				case '−': return a - b;
+				case '×': return a * b;
+				case '÷': return b === 0 ? NaN : a / b;
+				case '%': return a % b;
+				default: return b;
+			}
+		}
+		function chooseOperation(nextOperation) {
+			if (current === 'Error') return;
+			if (operation && !replaceCurrent) {
+				const result = tidy(calculate(Number(previous), operation, Number(current)));
+				current = result;
+				previous = result === 'Error' ? null : result;
+			} else previous = current;
+			operation = nextOperation;
+			replaceCurrent = true;
+			render();
+		}
+		function doEquals() {
+			if (!operation || previous === null || current === 'Error') return;
+			current = tidy(calculate(Number(previous), operation, Number(current)));
+			previous = null;
+			operation = null;
+			replaceCurrent = true;
+			render();
+		}
+		function act(action) {
+			if (action === 'clear') { current = '0'; previous = null; operation = null; replaceCurrent = false; }
+			if (action === 'delete' && current !== 'Error' && !replaceCurrent) current = current.length > 1 ? current.slice(0, -1) : '0';
+			if (action === 'decimal' && current !== 'Error') {
+				if (replaceCurrent) { current = '0.'; replaceCurrent = false; }
+				else if (!current.includes('.')) current += '.';
+			}
+			if (action === 'sign' && current !== 'Error' && Number(current) !== 0) current = current.startsWith('-') ? current.slice(1) : `-${current}`;
+			if (action === 'equals') doEquals();
+			render();
+		}
+		document.querySelector('.keys').addEventListener('click', event => {
+			const button = event.target.closest('button');
+			if (!button) return;
+			if (button.dataset.digit !== undefined) enterDigit(button.dataset.digit);
+			else if (button.dataset.operation) chooseOperation(button.dataset.operation);
+			else act(button.dataset.action);
+		});
+		document.addEventListener('keydown', event => {
+			if (/^[0-9]$/.test(event.key)) enterDigit(event.key);
+			else if (event.key === '.') act('decimal');
+			else if (event.key === 'Backspace') act('delete');
+			else if (event.key === 'Escape') act('clear');
+			else if (event.key === 'Enter' || event.key === '=') { event.preventDefault(); doEquals(); render(); }
+			else if (event.key === '+') chooseOperation('+');
+			else if (event.key === '-') chooseOperation('−');
+			else if (event.key === '*') chooseOperation('×');
+			else if (event.key === '/') { event.preventDefault(); chooseOperation('÷'); }
+			else if (event.key === '%') chooseOperation('%');
+		});
+	</script>
 </body>
 </html>
