@@ -1,173 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Calculator</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f7f4">
+	<title>Daylight — your calm workspace</title>
 	<style>
-		* { box-sizing: border-box; }
-		body {
-			min-height: 100vh;
-			margin: 0;
-			display: grid;
-			place-items: center;
-			padding: 24px;
-			background: linear-gradient(145deg, #dce8f7, #f3e8f5);
-			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-			color: #202638;
-		}
-		.calculator {
-			width: min(100%, 360px);
-			padding: 22px;
-			border: 1px solid rgba(255,255,255,.75);
-			border-radius: 24px;
-			background: rgba(255,255,255,.78);
-			box-shadow: 0 22px 60px rgba(49, 57, 91, .18);
-			backdrop-filter: blur(12px);
-		}
-		h1 { margin: 0 0 16px; font-size: 1.1rem; font-weight: 650; }
-		.display {
-			min-height: 94px;
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-end;
-			align-items: flex-end;
-			gap: 7px;
-			overflow: hidden;
-			padding: 14px 12px 18px;
-			margin-bottom: 16px;
-			border-radius: 15px;
-			background: #f1f3f8;
-		}
-		#previous { min-height: 1.2em; color: #82889a; font-size: .9rem; }
-		#current { width: 100%; overflow: hidden; text-align: right; white-space: nowrap; font-size: 2.3rem; font-weight: 600; }
-		.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-		button {
-			min-height: 58px;
-			border: 0;
-			border-radius: 14px;
-			background: #fff;
-			color: #293149;
-			font: inherit;
-			font-size: 1.15rem;
-			font-weight: 550;
-			cursor: pointer;
-			transition: transform .12s, background .12s, box-shadow .12s;
-			box-shadow: 0 3px 8px rgba(40, 48, 75, .07);
-		}
-		button:hover { transform: translateY(-2px); background: #f8f9fc; }
-		button:active { transform: translateY(0); }
-		button:focus-visible { outline: 3px solid #8a83ed; outline-offset: 2px; }
-		.utility { background: #e8eaf3; }
-		.operator { background: #e9e7ff; color: #5e56c9; }
-		.equals { grid-row: span 2; background: #7168df; color: white; }
-		.equals:hover { background: #6259d0; }
-		.zero { grid-column: span 2; }
+		:root{--ink:#202720;--muted:#858b83;--line:#e8ebe5;--paper:#fff;--bg:#f6f7f4;--green:#417a5a;--green-dark:#315f45;--mint:#eaf3ec;--orange:#ec9b62;--shadow:0 12px 34px rgba(40,54,42,.06)}
+		*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+		aside{padding:30px 18px 22px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#fafbf9}.brand{display:flex;align-items:center;gap:11px;padding:3px 10px 38px;font-weight:750;font-size:19px;letter-spacing:-.5px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--green);color:white}.brand-mark svg{width:20px}.nav-label{margin:0 10px 10px;color:#a0a59e;font-size:10px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#727970;text-align:left}.nav button:hover,.nav button.active{background:#edf2ed;color:var(--green-dark)}.nav button.active{font-weight:650}.nav svg{width:17px;height:17px;flex:none}.nav-count{margin-left:auto;font-size:12px;color:#a0a59e}.side-bottom{margin-top:auto}.tip{padding:15px;border:1px solid #e6ebe3;border-radius:12px;background:white}.tip-icon{font-size:18px}.tip strong{display:block;margin:7px 0 3px;font-size:13px}.tip p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.profile{display:flex;align-items:center;gap:10px;margin:20px 4px 0;padding-top:17px;border-top:1px solid var(--line)}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e8d8c8;color:#654f3f;font-size:12px;font-weight:700}.profile strong{display:block;font-size:12px}.profile span{color:var(--muted);font-size:11px}
+		main{max-width:1280px;width:100%;margin:auto;padding:35px clamp(24px,5vw,68px) 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:39px}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}.today{font-size:12px;color:#737b72;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 11px}.heading-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}.eyebrow{margin:0 0 7px;color:var(--green);font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.heading-row h1{margin:0;font-size:clamp(27px,4vw,36px);line-height:1.15;letter-spacing:-1.3px}.subtitle{margin:9px 0 0;color:var(--muted);font-size:14px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:0;border-radius:9px;background:var(--green);color:white;font-weight:650;box-shadow:0 4px 10px #417a5a24;transition:.15s}.primary:hover{background:var(--green-dark);transform:translateY(-1px)}.primary svg{width:17px;height:17px}
+		.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}.stat{display:flex;align-items:center;gap:13px;padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.stat-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;background:#eef3ed;color:var(--green)}.stat:nth-child(2) .stat-icon{background:#fcf1e8;color:#c47a43}.stat:nth-child(3) .stat-icon{background:#f0eef8;color:#8174b2}.stat-icon svg{width:18px}.stat-value{font-size:21px;font-weight:720;letter-spacing:-.5px;line-height:1.2}.stat-label{margin-top:3px;color:var(--muted);font-size:12px}
+		.panel{border:1px solid var(--line);border-radius:13px;background:var(--paper);box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 21px 15px}.panel-head h2{margin:0;font-size:16px;letter-spacing:-.2px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.tools{display:flex;align-items:center;gap:9px}.search{position:relative}.search svg{position:absolute;left:11px;top:50%;width:15px;transform:translateY(-50%);color:#92988f;pointer-events:none}.search input{width:190px;padding:9px 10px 9px 33px;border:1px solid var(--line);border-radius:8px;outline:none;font-size:12px}.search input:focus,.field input:focus,.field select:focus{border-color:#9bb8a0;box-shadow:0 0 0 3px #417a5a13}.select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:white;color:#676e66;font-size:12px;outline:none}.tabs{display:flex;gap:19px;padding:0 21px;border-bottom:1px solid var(--line)}.tab{position:relative;padding:11px 0;border:0;background:transparent;color:#838980;font-size:12px}.tab.active{color:var(--green-dark);font-weight:650}.tab.active:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:var(--green);content:""}.task-list{padding:0 21px}.task{display:flex;align-items:center;gap:13px;min-height:69px;border-bottom:1px solid #f0f1ee}.task:last-child{border-bottom:0}.check{flex:none;width:19px;height:19px;border:1.5px solid #c8cec6;border-radius:50%;background:white;color:white;display:grid;place-items:center;padding:0}.check:hover{border-color:var(--green)}.check.done{border-color:var(--green);background:var(--green)}.check svg{width:12px}.task-main{min-width:0;flex:1}.task-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:570}.task.completed .task-title{text-decoration:line-through;color:#9da39b}.task-note{overflow:hidden;margin-top:3px;color:#9a9f98;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.task-meta{display:flex;align-items:center;gap:10px}.tag{padding:4px 8px;border-radius:99px;background:#eff4ef;color:#62806a;font-size:10px;white-space:nowrap}.tag.work{background:#f0eef8;color:#8174a8}.tag.personal{background:#fcf1e8;color:#bd7a4d}.due{min-width:72px;color:#8e948c;font-size:11px;text-align:right}.due.overdue{color:#cb755a}.priority{display:flex;align-items:center;gap:5px;color:#888f86;font-size:10px}.priority i{width:6px;height:6px;border-radius:50%;background:#c9cec7}.priority.high i{background:#df8564}.delete{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:#abb0a9;opacity:0}.task:hover .delete,.delete:focus{opacity:1}.delete:hover{background:#fbefed;color:#c96d5d}.delete svg{width:15px}.empty{padding:52px 20px;text-align:center}.empty-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 13px;border-radius:15px;background:#eef3ed;color:var(--green)}.empty-mark svg{width:22px}.empty strong{font-size:14px}.empty p{margin:5px 0 0;color:var(--muted);font-size:12px}.footer-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:17px;color:#9ba198;font-size:11px}.footer-note span{width:6px;height:6px;border-radius:50%;background:#7bac84}
+		.modal-backdrop{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#18201965}.modal-backdrop.open{display:flex}.modal{width:min(100%,440px);padding:24px;border:1px solid var(--line);border-radius:15px;background:white;box-shadow:0 24px 70px #18201930}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.modal-top h2{margin:0;font-size:19px;letter-spacing:-.4px}.close{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:#f4f5f2;color:#697067}.close svg{width:17px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:12px;font-weight:620}.field input,.field select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;outline:none;background:white;font-size:13px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px}.secondary{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:white;color:#656c64;font-weight:600}.toast{position:fixed;right:22px;bottom:22px;padding:11px 15px;border-radius:9px;background:#263a2b;color:white;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+		@media(max-width:760px){.app{grid-template-columns:1fr}aside{padding:12px 16px;border-right:0;border-bottom:1px solid var(--line);display:block}.brand{padding:0 4px 12px}.nav-label,.side-bottom{display:none}.nav{display:flex;gap:5px;overflow:auto}.nav button{justify-content:center;width:auto;padding:8px 11px;white-space:nowrap;font-size:12px}.nav svg{width:15px}.nav-count{display:none}main{padding:25px 17px 38px}.topbar{margin-bottom:28px}.heading-row{align-items:flex-start}.stats{gap:8px}.stat{gap:8px;padding:12px 10px}.stat-icon{width:32px;height:32px;border-radius:9px}.stat-value{font-size:18px}.stat-label{font-size:10px}.panel-head{align-items:flex-start;flex-direction:column;padding:17px 15px 13px}.tools{width:100%}.search{flex:1}.search input{width:100%}.tabs{padding:0 15px;gap:16px}.task-list{padding:0 14px}.task{gap:9px}.task-meta{gap:7px}.priority{display:none}.due{min-width:61px;font-size:10px}.tag{padding:4px 6px;font-size:9px}.delete{opacity:1}.task-note{max-width:230px}}
+		@media(max-width:430px){.heading-row h1{font-size:27px}.heading-row .primary{padding:10px 11px;font-size:12px}.stats{grid-template-columns:repeat(3,1fr)}.stat{display:block}.stat-icon{margin-bottom:8px}.task-meta .tag{display:none}.due{min-width:54px}.task-note{max-width:170px}.today{font-size:11px}}
 	</style>
 </head>
 <body>
-	<main class="calculator" aria-label="Calculator">
-		<h1>Calculator</h1>
-		<section class="display" aria-live="polite" aria-atomic="true">
-			<div id="previous"></div>
-			<div id="current">0</div>
-		</section>
-		<section class="keys" aria-label="Calculator keys">
-			<button class="utility" data-action="clear">AC</button>
-			<button class="utility" data-action="delete" aria-label="Delete last digit">⌫</button>
-			<button class="operator" data-operation="%">%</button>
-			<button class="operator" data-operation="÷">÷</button>
-			<button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
-			<button class="operator" data-operation="×">×</button>
-			<button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
-			<button class="operator" data-operation="−">−</button>
-			<button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
-			<button class="operator" data-operation="+">+</button>
-			<button class="utility" data-action="sign">±</button><button class="zero" data-digit="0">0</button>
-			<button data-action="decimal">.</button><button class="equals" data-action="equals">=</button>
-		</section>
-	</main>
+	<div class="app">
+		<aside>
+			<div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg></div>daylight</div>
+			<p class="nav-label">Workspace</p>
+			<nav class="nav" aria-label="Task filters">
+				<button class="active" data-filter="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>All tasks <span class="nav-count" id="nav-all">0</span></button>
+				<button data-filter="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>In progress <span class="nav-count" id="nav-active">0</span></button>
+				<button data-filter="completed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>Completed</button>
+			</nav>
+			<div class="side-bottom"><div class="tip"><div class="tip-icon">🌿</div><strong>Small steps add up.</strong><p>Focus on what matters today. The rest can wait.</p></div><div class="profile"><div class="avatar">ME</div><div><strong>My workspace</strong><span>Personal space</span></div></div></div>
+		</aside>
+		<main>
+			<div class="topbar"><div class="crumb">Workspace <span> / </span> <b>Overview</b></div><div class="today" id="today"></div></div>
+			<section class="heading-row"><div><p class="eyebrow">A little progress, every day</p><h1>Your day, in focus.</h1><p class="subtitle">Make room for the things that matter.</p></div><button class="primary" id="add-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New task</button></section>
+			<section class="stats" aria-label="Task summary">
+				<div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><div><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total tasks</div></div></div>
+				<div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></div><div><div class="stat-value" id="stat-active">0</div><div class="stat-label">Still in progress</div></div></div>
+				<div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg></div><div><div class="stat-value" id="stat-done">0</div><div class="stat-label">Completed</div></div></div>
+			</section>
+			<section class="panel"><div class="panel-head"><div><h2 id="list-title">All tasks</h2><p>Your next steps, all in one place.</p></div><div class="tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Find a task..." aria-label="Search tasks"></label><select class="select" id="sort" aria-label="Sort tasks"><option value="date">Due date</option><option value="priority">Priority</option><option value="newest">Recently added</option></select></div></div>
+				<div class="tabs"><button class="tab active" data-tab="all">All tasks</button><button class="tab" data-tab="active">In progress</button><button class="tab" data-tab="completed">Completed</button></div><div class="task-list" id="task-list" aria-live="polite"></div>
+			</section>
+			<div class="footer-note"><span></span> Your work is saved on this device</div>
+		</main>
+	</div>
+	<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"><form class="modal" id="task-form"><div class="modal-top"><h2 id="modal-title">Create a task</h2><button class="close" type="button" id="add-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="field"><label for="task-title">Task name</label><input id="task-title" name="title" maxlength="100" placeholder="What would you like to get done?" required></div><div class="field"><label for="task-note">A few details <span style="color:#9ba198;font-weight:400">(optional)</span></label><input id="task-note-input" name="note" maxlength="180" placeholder="Add a note to remember..."></div><div class="form-row"><div class="field"><label for="task-category">Category</label><select id="task-category" name="category"><option>Work</option><option>Personal</option><option>Learning</option></select></div><div class="field"><label for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div></div><div class="field"><label for="task-due">Due date</label><input id="task-due" name="due" type="date"></div><div class="modal-actions"><button class="secondary" type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save task</button></div></form></div>
+	<div class="toast" id="toast" role="status"></div>
 	<script>
-		const currentDisplay = document.getElementById('current');
-		const previousDisplay = document.getElementById('previous');
-		let current = '0';
-		let previous = null;
-		let operation = null;
-		let replaceCurrent = false;
-
-		function render() {
-			currentDisplay.textContent = current;
-			previousDisplay.textContent = previous === null ? '' : `${previous} ${operation || ''}`;
+		// Single-file demo stack: this service layer is the app API; localStorage is its persistent database.
+		const DB_KEY = 'daylight.tasks.v1';
+		const TaskAPI = {
+			async list(){ try { const rows=JSON.parse(localStorage.getItem(DB_KEY)||'null'); if(Array.isArray(rows)) return rows; } catch {} const seed=[{id:crypto.randomUUID(),title:'Plan the week ahead',note:'Pick three priorities to focus on',category:'Personal',priority:'normal',due:'',completed:false,createdAt:Date.now()-4000},{id:crypto.randomUUID(),title:'Review project notes',note:'Gather ideas for the next milestone',category:'Work',priority:'high',due:'',completed:false,createdAt:Date.now()-3000},{id:crypto.randomUUID(),title:'Take a proper lunch break',note:'Step away from the screen for a bit',category:'Personal',priority:'low',due:'',completed:true,createdAt:Date.now()-2000}]; await this.save(seed); return seed; },
+			async save(rows){ localStorage.setItem(DB_KEY,JSON.stringify(rows)); return rows; },
+			async create(input){ const rows=await this.list(); const row={...input,id:crypto.randomUUID(),completed:false,createdAt:Date.now()}; await this.save([row,...rows]); return row; },
+			async update(id,changes){ const rows=await this.list(); const next=rows.map(row=>row.id===id?{...row,...changes}:row); await this.save(next); return next; },
+			async remove(id){ const rows=await this.list(); await this.save(rows.filter(row=>row.id!==id)); }
+		};
+		let tasks=[], filter='all';
+		const $=s=>document.querySelector(s);
+		const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+		const dateLabel=value=>{if(!value)return 'No due date';const d=new Date(value+'T00:00:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric'});};
+		function render(){
+			const active=tasks.filter(t=>!t.completed).length, done=tasks.length-active;
+			$('#stat-total').textContent=tasks.length;$('#stat-active').textContent=active;$('#stat-done').textContent=done;$('#nav-all').textContent=tasks.length;$('#nav-active').textContent=active;
+			$('#list-title').textContent=filter==='all'?'All tasks':filter==='active'?'In progress':'Completed';
+			const query=$('#search').value.trim().toLowerCase();let shown=tasks.filter(t=>(filter==='all'||(filter==='active'?!t.completed:t.completed))&&(`${t.title} ${t.note} ${t.category}`.toLowerCase().includes(query)));
+			const sort=$('#sort').value;shown.sort((a,b)=>{if(sort==='newest')return b.createdAt-a.createdAt;if(sort==='priority'){const rank={high:0,normal:1,low:2};return rank[a.priority]-rank[b.priority]||a.completed-b.completed;}return (a.completed-b.completed)||((a.due||'9999').localeCompare(b.due||'9999'));});
+			const list=$('#task-list');if(!shown.length){list.innerHTML=`<div class="empty"><div class="empty-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 4 4L19 6"/><path d="M21 12a9 9 0 1 1-4-7.5"/></svg></div><strong>${query?'No matches just yet.':'A clear little stretch of day.'}</strong><p>${query?'Try another search.':'Add a task when you’re ready to begin.'}</p></div>`;return;}
+			list.innerHTML=shown.map(t=>{const overdue=t.due&&!t.completed&&t.due<new Date().toISOString().slice(0,10);return `<article class="task ${t.completed?'completed':''}"><button class="check ${t.completed?'done':''}" data-toggle="${esc(t.id)}" aria-label="${t.completed?'Mark incomplete':'Complete task'}">${t.completed?'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 3 3 7-7"/></svg>':''}</button><div class="task-main"><div class="task-title">${esc(t.title)}</div>${t.note?`<div class="task-note">${esc(t.note)}</div>`:''}</div><div class="task-meta"><span class="tag ${t.category.toLowerCase()==='work'?'work':t.category.toLowerCase()==='personal'?'personal':''}">${esc(t.category)}</span><span class="priority ${t.priority==='high'?'high':''}"><i></i>${esc(t.priority)}</span><span class="due ${overdue?'overdue':''}">${t.due?dateLabel(t.due):'No date'}</span><button class="delete" data-delete="${esc(t.id)}" aria-label="Delete ${esc(t.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg></button></div></article>`;}).join('');
 		}
-		function enterDigit(digit) {
-			if (current === 'Error' || replaceCurrent) { current = digit; replaceCurrent = false; }
-			else if (current === '0') current = digit;
-			else if (current.length < 14) current += digit;
-			render();
-		}
-		function tidy(number) {
-			if (!Number.isFinite(number)) return 'Error';
-			return String(Number(number.toPrecision(12)));
-		}
-		function calculate(a, op, b) {
-			switch (op) {
-				case '+': return a + b;
-				case '−': return a - b;
-				case '×': return a * b;
-				case '÷': return b === 0 ? NaN : a / b;
-				case '%': return a % b;
-				default: return b;
-			}
-		}
-		function chooseOperation(nextOperation) {
-			if (current === 'Error') return;
-			if (operation && !replaceCurrent) {
-				const result = tidy(calculate(Number(previous), operation, Number(current)));
-				current = result;
-				previous = result === 'Error' ? null : result;
-			} else previous = current;
-			operation = nextOperation;
-			replaceCurrent = true;
-			render();
-		}
-		function doEquals() {
-			if (!operation || previous === null || current === 'Error') return;
-			current = tidy(calculate(Number(previous), operation, Number(current)));
-			previous = null;
-			operation = null;
-			replaceCurrent = true;
-			render();
-		}
-		function act(action) {
-			if (action === 'clear') { current = '0'; previous = null; operation = null; replaceCurrent = false; }
-			if (action === 'delete' && current !== 'Error' && !replaceCurrent) current = current.length > 1 ? current.slice(0, -1) : '0';
-			if (action === 'decimal' && current !== 'Error') {
-				if (replaceCurrent) { current = '0.'; replaceCurrent = false; }
-				else if (!current.includes('.')) current += '.';
-			}
-			if (action === 'sign' && current !== 'Error' && Number(current) !== 0) current = current.startsWith('-') ? current.slice(1) : `-${current}`;
-			if (action === 'equals') doEquals();
-			render();
-		}
-		document.querySelector('.keys').addEventListener('click', event => {
-			const button = event.target.closest('button');
-			if (!button) return;
-			if (button.dataset.digit !== undefined) enterDigit(button.dataset.digit);
-			else if (button.dataset.operation) chooseOperation(button.dataset.operation);
-			else act(button.dataset.action);
-		});
-		document.addEventListener('keydown', event => {
-			if (/^[0-9]$/.test(event.key)) enterDigit(event.key);
-			else if (event.key === '.') act('decimal');
-			else if (event.key === 'Backspace') act('delete');
-			else if (event.key === 'Escape') act('clear');
-			else if (event.key === 'Enter' || event.key === '=') { event.preventDefault(); doEquals(); render(); }
-			else if (event.key === '+') chooseOperation('+');
-			else if (event.key === '-') chooseOperation('−');
-			else if (event.key === '*') chooseOperation('×');
-			else if (event.key === '/') { event.preventDefault(); chooseOperation('÷'); }
-			else if (event.key === '%') chooseOperation('%');
-		});
+		function setFilter(value){filter=value;document.querySelectorAll('[data-filter],[data-tab]').forEach(el=>el.classList.toggle('active',(el.dataset.filter||el.dataset.tab)===value));render();}
+		let toastTimer;function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100);}
+		function openModal(){ $('#modal-backdrop').classList.add('open');setTimeout(()=>$('#task-title').focus(),50); }
+		function closeModal(){ $('#modal-backdrop').classList.remove('open');$('#task-form').reset(); }
+		document.querySelectorAll('[data-filter]').forEach(el=>el.addEventListener('click',()=>setFilter(el.dataset.filter)));
+		document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>setFilter(el.dataset.tab)));
+		$('#add-open').addEventListener('click',openModal);$('#add-close').addEventListener('click',closeModal);$('#cancel').addEventListener('click',closeModal);
+		$('#modal-backdrop').addEventListener('click',e=>{if(e.target===$('#modal-backdrop'))closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+		$('#task-form').addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(e.currentTarget);await TaskAPI.create({title:fd.get('title').trim(),note:fd.get('note').trim(),category:fd.get('category'),priority:fd.get('priority'),due:fd.get('due')});tasks=await TaskAPI.list();closeModal();setFilter('all');toast('Task added to your day.');});
+		$('#task-list').addEventListener('click',async e=>{const toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');if(toggle){const item=tasks.find(t=>t.id===toggle.dataset.toggle);if(item)await TaskAPI.update(item.id,{completed:!item.completed});tasks=await TaskAPI.list();render();if(item&&!item.completed)toast('Nicely done — task completed.');}if(del){await TaskAPI.remove(del.dataset.delete);tasks=await TaskAPI.list();render();toast('Task removed.');}});
+		$('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);
+		$('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+		(async()=>{tasks=await TaskAPI.list();render();})();
 	</script>
 </body>
 </html>
