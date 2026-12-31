@@ -1,0 +1,174 @@
+.hobby-chat-widget {
+	--chat-green: #365d3b;
+	--chat-light: #eef4e9;
+	position: fixed;
+	right: 22px;
+	bottom: 22px;
+	z-index: 1000;
+	font: 15px/1.45 system-ui, sans-serif;
+	color: #26352a;
+}
+
+.hobby-chat-widget *,
+.hobby-chat-widget *::before,
+.hobby-chat-widget *::after {
+	box-sizing: border-box;
+}
+
+.hobby-chat-widget .visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	clip-path: inset(50%);
+}
+
+.hobby-chat-launcher,
+.hobby-chat-send,
+.hobby-chat-reset {
+	border: 0;
+	border-radius: 999px;
+	background: var(--chat-green);
+	color: white;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.hobby-chat-launcher {
+	padding: 13px 19px;
+	box-shadow: 0 5px 22px #203d2a30;
+}
+
+.hobby-chat-panel[hidden] {
+	display: none;
+}
+
+.hobby-chat-panel {
+	display: flex;
+	flex-direction: column;
+	width: min(370px, calc(100vw - 32px));
+	height: min(540px, calc(100vh - 100px));
+	min-height: 340px;
+	margin-bottom: 12px;
+	overflow: hidden;
+	border: 1px solid #dce5dc;
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 12px 40px #203d2a30;
+}
+
+.hobby-chat-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 15px 17px;
+	background: var(--chat-green);
+	color: white;
+}
+
+.hobby-chat-title {
+	margin: 0;
+	font-size: 17px;
+}
+
+.hobby-chat-close {
+	border: 0;
+	background: transparent;
+	color: white;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.hobby-chat-intro {
+	margin: 0;
+	padding: 12px 16px 0;
+	color: #637166;
+	font-size: 13px;
+}
+
+.hobby-chat-messages {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px 16px;
+	overflow-y: auto;
+}
+
+.hobby-chat-message {
+	max-width: 88%;
+	padding: 10px 12px;
+	border-radius: 14px;
+	overflow-wrap: anywhere;
+}
+
+.hobby-chat-message.bot {
+	align-self: flex-start;
+	border-bottom-left-radius: 4px;
+	background: var(--chat-light);
+}
+
+.hobby-chat-message.student {
+	align-self: flex-end;
+	border-bottom-right-radius: 4px;
+	background: var(--chat-green);
+	color: white;
+}
+
+.hobby-chat-form {
+	display: flex;
+	gap: 8px;
+	padding: 12px;
+	border-top: 1px solid #e5ebe3;
+}
+
+.hobby-chat-input {
+	min-width: 0;
+	flex: 1;
+	padding: 10px 12px;
+	border: 1px solid #cbd8ce;
+	border-radius: 999px;
+	font: inherit;
+}
+
+.hobby-chat-input:focus {
+	border-color: var(--chat-green);
+	outline: 3px solid #365d3b25;
+}
+
+.hobby-chat-send {
+	padding: 9px 14px;
+}
+
+.hobby-chat-reset {
+	align-self: flex-start;
+	margin: 0 0 12px 16px;
+	padding: 6px 11px;
+	background: transparent;
+	color: var(--chat-green);
+	font-size: 13px;
+}
+
+.hobby-chat-launcher:focus-visible,
+.hobby-chat-send:focus-visible,
+.hobby-chat-reset:focus-visible,
+.hobby-chat-close:focus-visible {
+	outline: 3px solid #9abd73;
+	outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+	.hobby-chat-widget {
+		right: 12px;
+		bottom: 12px;
+	}
+
+	.hobby-chat-panel {
+		height: min(540px, calc(100vh - 82px));
+	}
+}
